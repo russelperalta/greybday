@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grey's 5th Birthday</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+        @font-face {
+            font-family: "BubbleFont";
+            src: url("/styles/fonts/GlooplyFreeRegular-m25JV.otf") format("opentype");
+        }
+        @font-face {
+            font-family: "Text";
+            src: url("styles/fonts/TSTAR\ PRO\ W00\ Medium.ttf") format("truetype");
+        }
+        @theme {
+            --font-party: "BubbleFont", cursive;
+        }
+        body {
+            font-family: "Text", sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6, .title {
+            font-family: "BubbleFont", sans-serif;
+        }
+        @layer base {
+            body {
+                @apply uppercase;
+            }
+            h1 {
+                @apply text-5xl;
+            }
+            h2 {
+                @apply text-3xl;
+            }
+            .title {
+                @apply text-xl;
+            }
+            p {
+                @apply text-xl font-light;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="p-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 border divide-y-1 lg:divide-x-1 lg:divide-y-0">
+            <div class="aspect-square p-4 flex items-center justify-center text-center flex-col">
+                <h1 class="">Greys 5th Birthday</h1>
+            </div>
+            <div class="aspect-square p-4 flex items-center justify-center text-center flex-col gap-12">
+                <div>
+                    <div class="title">Where</div>
+                    <p>
+                        Project Play Activity Centre<br>
+                        #A110 - 19748 86 Ave, Langley Twp, BC V2Y1Z7<br>
+                        January 16, 2027<br>
+                        5PM - 7PM
+                    </p>
+                </div>
+                <div>
+                    <div class="title">Information</div>
+                    <p>
+                        Please fill out waiver form <a href="#" class="text-blue-500 underline">here</a>.<br>
+                        It is a shoes-off facility. Socks are required.<br>
+                        Change of clothes may be needed from water table.<br>
+                        Smocks will be available.
+                    </p>
+                </div>
+                <div>
+                    <div class="title">Gifts</div>
+                    <p>
+                        No gifts necessary! But if you'd like, $5 for turning 5 is perfect!<br>
+                        Can't wait to see you there.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
