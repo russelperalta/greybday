@@ -42,13 +42,15 @@
         }
     </style>
 </head>
-<body>
-    <div class="p-4">
+<body class="lg:cursor-none [&_*]:cursor-none">
+    <div class="p-4 relative">
+        <div class="w-10 h-10 rounded-full bg-orange-500 absolute block z-[-1] top-0 left-0 lg:hidden"></div>
+        <div id="follower" class="hidden lg:block fixed -left-2.5 -top-2.5 size-8 rounded-full bg-orange-500 pointer-events-none z-50 mix-blend-multiply"></div>
         <div class="flex flex-col lg:grid lg:grid-cols-2 gap-0 border divide-y-1 lg:divide-x-1 lg:divide-y-0">
-            <div class="h-50 lg:h-auto lg:aspect-square p-4 flex items-center justify-center text-center flex-col p-5 lg:p-10">
+            <div class="h-auto lg:aspect-square p-6 flex items-center justify-center text-center flex-col p-5 lg:p-10">
                 <h1 class="">Greys 5th Birthday</h1>
             </div>
-            <div class="aspect-square p-5 lg:p-10 flex items-center justify-center text-center flex-col gap-12">
+            <div class="aspect-square p-6 lg:p-10 flex items-center justify-center text-center flex-col gap-12">
                 <div>
                     <div class="title">Where</div>
                     <p>
@@ -61,7 +63,7 @@
                 <div>
                     <div class="title">Information</div>
                     <p>
-                        Please fill out waiver form <a href="https://activitymessenger.com/p/2jN1xvL" class="text-blue-500 underline">here</a>.<br>
+                        Please fill out waiver form <a href="https://activitymessenger.com/p/2jN1xvL" target="_blank" rel="noopener noreferrer" class="text-blue-500 underline">here</a>.<br>
                         It is a shoes-off facility.<br class="lg:hidden"> Socks are required.<br>
                         Change of clothes may be needed from water table.<br>
                         Smocks will be available.
@@ -77,5 +79,17 @@
             </div>
         </div>
     </div>
+    <script>
+        const dot = document.getElementById('follower');
+        let mouseX = 0, mouseY = 0, x = 0, y = 0;
+        addEventListener('pointermove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+        function animate() {
+            x += (mouseX - x) * 0.15;
+            y += (mouseY - y) * 0.15;
+            dot.style.transform = `translate(${x}px, ${y}px)`;
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
 </body>
 </html>
